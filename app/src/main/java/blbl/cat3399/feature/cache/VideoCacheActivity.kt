@@ -153,7 +153,7 @@ class VideoCacheActivity : BaseActivity() {
                     .maxByOrNull { it.info.bandwidth ?: 0 } ?: error("没有可缓存的普通音轨")
                 if (choices.isEmpty()) error("没有可缓存的清晰度")
                 val labels = choices.map { video ->
-                    val label = stream.supportFormats.firstOrNull { it.quality == video.qn }?.label ?: "清晰度 ${video.qn}"
+                    val label = stream.supportFormats.firstOrNull { it.quality == video.qn }?.label ?: blbl.cat3399.feature.settings.SettingsText.qnText(video.qn)
                     val estimated = ((video.info.bandwidth ?: 0) + (audio.info.bandwidth ?: 0)) * (stream.durationMs ?: 0) / 8000
                     "$label · ${when (video.codecid) { 12 -> "HEVC"; 13 -> "AV1"; else -> "AVC" }} · 约${Formatter.formatFileSize(this@VideoCacheActivity, estimated)}"
                 }
@@ -225,7 +225,7 @@ class VideoCacheActivity : BaseActivity() {
             val row = getItem(position)
             val state = "${row.status.label} · ${Formatter.formatFileSize(holder.text.context, row.bytes)}" +
                 if (row.total > 0) " / ${Formatter.formatFileSize(holder.text.context, row.total)}" else ""
-            holder.text.text = "${row.title} · ${row.qn}\n$state${if (row.error.isBlank()) "" else " · ${row.error}"}"
+            holder.text.text = "${row.title} · ${blbl.cat3399.feature.settings.SettingsText.qnText(row.qn)}\n$state${if (row.error.isBlank()) "" else " · ${row.error}"}"
             holder.text.setOnClickListener { click(row) }
         }
     }
