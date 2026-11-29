@@ -229,6 +229,7 @@ class SettingsRenderer(
                     SettingEntry(SettingId.UserAgent, "User-Agent", prefs.userAgent.take(60), null),
                     SettingEntry(SettingId.Ipv4OnlyEnabled, "是否只允许使用IPV4", if (prefs.ipv4OnlyEnabled) "开" else "关", null),
                     SettingEntry(SettingId.GaiaVgate, "风控验证", gaiaVgateStatusText(), "播放被拦截后可在此手动完成人机验证"),
+                    SettingEntry(SettingId.VideoCache, "视频缓存", "打开", "查看后台进度、播放、暂停、继续和删除缓存"),
                     SettingEntry(SettingId.ClearCache, "清理缓存", cacheSizeText(), null),
                     SettingEntry(SettingId.ConfigTransfer, "导出/入配置", "打开", null),
                     SettingEntry(SettingId.ClearLogin, "清除登录", loginStatusText(), null),

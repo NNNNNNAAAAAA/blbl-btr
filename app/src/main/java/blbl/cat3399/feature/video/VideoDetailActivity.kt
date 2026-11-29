@@ -238,7 +238,9 @@ class VideoDetailActivity : BaseActivity() {
                 onCoinClick = { onCoinButtonClicked() },
                 onFavClick = { onFavButtonClicked() },
                 onCommentsClick = { openCommentsPopup() },
-                onSecondaryClick = { /* video detail has no secondary action yet */ },
+                onSecondaryClick = {
+                    blbl.cat3399.feature.cache.VideoCacheActivity.add(this, bvid, aid, cid)
+                },
                 onUpCardFocused = { smoothScrollHeaderToTop() },
                 onPartsOrderClick = {
                     partsOrderReversed = !partsOrderReversed
@@ -326,7 +328,7 @@ class VideoDetailActivity : BaseActivity() {
             tabName = tabName,
             tags = tags,
             primaryButtonText = "播放",
-            secondaryButtonText = null,
+            secondaryButtonText = "缓存视频",
             showActions = true,
             actionLiked = actionLiked,
             actionCoinCount = actionCoinCount,
@@ -717,7 +719,7 @@ class VideoDetailActivity : BaseActivity() {
             tabName = tabName,
             tags = tags,
             primaryButtonText = "播放",
-            secondaryButtonText = null,
+            secondaryButtonText = "缓存视频",
             showActions = true,
             actionLiked = actionLiked,
             actionCoinCount = actionCoinCount,

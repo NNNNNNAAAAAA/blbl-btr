@@ -267,7 +267,7 @@ class VideoCardAdapter(
 
     companion object {
         private const val NO_ACTION_SELECTED = -1
-        private const val ACTION_BUTTON_COUNT = 4
+        private const val ACTION_BUTTON_COUNT = 5
     }
 
     class Vh(
@@ -476,6 +476,7 @@ class VideoCardAdapter(
                     binding.btnActionWatchLater,
                     binding.btnActionDetail,
                     binding.btnActionUp,
+                    binding.btnActionCache,
                     binding.btnActionDismiss,
                 )
             val actionIcons =
@@ -483,6 +484,7 @@ class VideoCardAdapter(
                     binding.ivActionWatchLater,
                     binding.ivActionDetail,
                     binding.ivActionUp,
+                    binding.ivActionCache,
                     binding.ivActionDismiss,
                 )
 

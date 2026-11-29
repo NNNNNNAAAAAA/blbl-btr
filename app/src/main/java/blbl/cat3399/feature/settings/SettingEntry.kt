@@ -15,6 +15,7 @@ enum class SettingId(
     UserAgent("user_agent"),
     Ipv4OnlyEnabled("ipv4_only_enabled"),
     GaiaVgate("gaia_vgate"),
+    VideoCache("video_cache"),
     ClearCache("clear_cache"),
     ConfigTransfer("config_transfer"),
     ClearLogin("clear_login"),

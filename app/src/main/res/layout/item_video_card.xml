@@ -144,6 +144,27 @@
                 </FrameLayout>
 
                 <FrameLayout
+                    android:id="@+id/btn_action_cache"
+                    android:layout_width="0dp"
+                    android:layout_height="@dimen/video_card_action_button_height"
+                    android:layout_marginStart="@dimen/video_card_action_gap"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_video_card_action_button"
+                    android:clickable="true"
+                    android:focusable="false"
+                    android:foreground="?attr/selectableItemBackgroundBorderless">
+
+                    <ImageView
+                        android:id="@+id/iv_action_cache"
+                        android:layout_width="@dimen/video_card_action_icon_dismiss_size"
+                        android:layout_height="@dimen/video_card_action_icon_dismiss_size"
+                        android:layout_gravity="center"
+                        android:contentDescription="@string/video_cache_action"
+                        android:src="@drawable/ic_video_cache"
+                        android:tint="@android:color/white" />
+                </FrameLayout>
+
+                <FrameLayout
                     android:id="@+id/btn_action_dismiss"
                     android:layout_width="0dp"
                     android:layout_height="@dimen/video_card_action_button_height"

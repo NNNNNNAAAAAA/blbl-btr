@@ -27,6 +27,7 @@ enum class VideoCardConfiguredLongPressAction {
 }
 
 enum class VideoCardQuickActionId {
+    CACHE,
     WATCH_LATER,
     OPEN_DETAIL,
     OPEN_UP,
@@ -39,6 +40,9 @@ data class VideoCardQuickAction(
     val contentDescription: CharSequence,
 ) {
     companion object {
+        fun cache(label: CharSequence): VideoCardQuickAction =
+            VideoCardQuickAction(VideoCardQuickActionId.CACHE, R.drawable.ic_video_cache, label)
+
         fun watchLater(label: CharSequence): VideoCardQuickAction =
             VideoCardQuickAction(
                 id = VideoCardQuickActionId.WATCH_LATER,

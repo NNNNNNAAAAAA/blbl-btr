@@ -661,6 +661,7 @@ class SettingsInteractionHandler(
         val prefs = BiliClient.prefs
         state.pendingRestoreRightId = entry.id
         when (entry.id) {
+            SettingId.VideoCache -> activity.startActivity(android.content.Intent(activity, blbl.cat3399.feature.cache.VideoCacheActivity::class.java))
             SettingId.ImageQuality -> {
                 val next =
                     when (prefs.imageQuality) {

@@ -838,7 +838,9 @@ class PlayerActivity : BaseActivity() {
             session = session.restoreFromEngineSwitchJsonString(sessionOverrideJson)
         }
 
-        val desiredEngineKind = session.engineKind
+        val desiredEngineKind =
+            if (intent.hasExtra(blbl.cat3399.feature.cache.VideoCacheActivity.PLAY_CACHE_ID)) PlayerEngineKind.ExoPlayer
+            else session.engineKind
         val engineKind =
             if (desiredEngineKind == PlayerEngineKind.IjkPlayer && !IjkPlayerPlugin.isInstalled(this)) {
                 val status = IjkPlayerPlugin.status(this)
@@ -1285,6 +1287,13 @@ class PlayerActivity : BaseActivity() {
         fnval: Int,
         constraints: PlaybackConstraints,
     ): PlayFetchResult {
+        val cacheId = intent.getStringExtra(blbl.cat3399.feature.cache.VideoCacheActivity.PLAY_CACHE_ID)
+        if (cacheId != null && cid == intent.getLongExtra(EXTRA_CID, -1L)) {
+            val cacheStore = blbl.cat3399.feature.cache.VideoCacheStore.get(this)
+            val cached = cacheStore.completed(cacheId, cid) ?: error("缓存文件缺失或账号已切换，请重新缓存")
+            val localStream = cached.stream(cacheStore.root)
+            return PlayFetchResult(localStream, pickPlayable(localStream, constraints))
+        }
         val riskContext =
             buildPlayUrlRiskContext(
                 bvid = bvid,

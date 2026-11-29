@@ -50,6 +50,7 @@ class VideoCardActionController(
             VideoCardQuickAction.watchLater(context.getString(R.string.video_card_action_watch_later)),
             VideoCardQuickAction.openDetail(context.getString(R.string.video_card_action_open_detail)),
             VideoCardQuickAction.openUp(context.getString(R.string.video_card_action_open_up)),
+            VideoCardQuickAction.cache("缓存视频"),
             VideoCardQuickAction.dismiss(context.getString(dismissActionLabelRes())),
         )
     }
@@ -60,6 +61,7 @@ class VideoCardActionController(
         action: VideoCardQuickAction,
     ) {
         when (action.id) {
+            VideoCardQuickActionId.CACHE -> blbl.cat3399.feature.cache.VideoCacheActivity.add(context, card)
             VideoCardQuickActionId.WATCH_LATER -> addToWatchLater(card)
             VideoCardQuickActionId.OPEN_DETAIL -> openDetail(card, position)
             VideoCardQuickActionId.OPEN_UP -> onOpenUp(card)

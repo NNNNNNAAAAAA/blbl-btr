@@ -407,9 +407,19 @@ internal fun PlayerActivity.startPlayback(
             val startupJobs = mutableListOf<Job>()
             try {
                 trace?.log("view:start")
+                val cacheId = intent.getStringExtra(blbl.cat3399.feature.cache.VideoCacheActivity.PLAY_CACHE_ID)
+                val cached = if (cacheId == null) null else withContext(Dispatchers.IO) {
+                    blbl.cat3399.feature.cache.VideoCacheStore.get(this@startPlayback).completed(cacheId, cidExtra)
+                }
+                if (cacheId != null && cidExtra == intent.getLongExtra(PlayerActivity.EXTRA_CID, -1L) && cached == null) {
+                    error("缓存文件缺失或账号已切换，请重新缓存")
+                }
+                if (cached != null) {
+                    session = session.copy(seamlessQualitySwitchEnabled = false)
+                }
                 val detailJob =
                     async(Dispatchers.IO) {
-                        runCatching {
+                        cached?.detail() ?: runCatching {
                             if (safeBvid.isNotBlank()) {
                                 BiliApi.videoDetail(safeBvid)
                             } else {
@@ -511,7 +521,7 @@ internal fun PlayerActivity.startPlayback(
                     }.also(startupJobs::add)
                 val subtitleSupported = engine.capabilities.subtitlesSupported
                 val subJob =
-                    if (subtitleSupported && session.subtitleEnabled) {
+                    if (cached == null && subtitleSupported && session.subtitleEnabled) {
                         async(Dispatchers.IO) {
                             trace?.log("subtitle:start", "reason=start_enabled")
                             prepareSubtitleConfig(detail, resolvedBvid, cid, currentAid, trace)
@@ -531,7 +541,7 @@ internal fun PlayerActivity.startPlayback(
                 }
                 showRiskControlBypassHintIfNeeded(playStream)
                 val initialResume =
-                    if (pendingSeekMs == null) {
+                    if (cached == null && pendingSeekMs == null) {
                         resolveInitialAutoResume(
                             playStream = playStream,
                             bvid = resolvedBvid,
@@ -549,7 +559,7 @@ internal fun PlayerActivity.startPlayback(
                 lastAvailableQns = parseDashVideoQnList(playStream)
                 lastAvailableAudioIds = parseDashAudioIdList(playStream, constraints = playbackConstraints)
                 logPlayUrlTrackSummary(source = "start", stream = playStream, constraints = playbackConstraints)
-                if (subtitleSupported && session.subtitleEnabled) {
+                if (cached == null && subtitleSupported && session.subtitleEnabled) {
                     trace?.log("subtitle:await", "reason=start_enabled")
                     subtitleConfig = subJob?.await()
                     trace?.log("subtitle:awaitDone", "reason=start_enabled ok=${subtitleConfig != null}")
